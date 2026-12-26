@@ -8,9 +8,10 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 URLS_CSV = [
-    "https://football-data.co.uk",
-    "https://football-data.co.uk",
+    "https://football-data.co.uk" + "/fixtures.csv",
+    "https://football-data.co.uk" + "/fixtures.csv",
 ]
+
 LIGUES = {"F1", "F2", "E0", "I1", "D1", "SP1", "UCL", "UEL", "UECL"}
 TZ_LONDRES = ZoneInfo("Europe/London")
 TZ_PARIS = ZoneInfo("Europe/Paris")
