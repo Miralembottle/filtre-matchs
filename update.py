@@ -5,7 +5,10 @@ import os
 import urllib.request
 from datetime import datetime, timezone
 
-URL_CSV = "https://football-data.co.uk"
+URLS_CSV = [
+    "https://football-data.co.uk/fixtures.csv",
+    "https://www.football-data.co.uk/fixtures.csv",
+]
 LIGUES = {"F1", "F2", "E0", "I1", "D1", "SP1", "UCL", "UEL", "UECL"}
 
 def probas_sans_marge(cotes):
@@ -21,9 +24,10 @@ def to_float(val):
         return None
 
 def extraire_lignes(texte):
-    lecteur = csv.DictReader(io.StringIO(texte))
+    lecteur = csv.DictReader(io.StringIO(texte.lstrip("\ufeff")))
     sortie = []
-    for row in lecteur:
+    for raw in lecteur:
+        row = {(k or "").lstrip("\ufeff").strip(): v for k, v in raw.items()}
         div = (row.get("Div") or "").strip().upper()
         if div not in LIGUES:
             continue
@@ -70,12 +74,19 @@ def extraire_lignes(texte):
 
 def main():
     paris = []
-    try:
-        req = urllib.request.Request(URL_CSV, headers={"User-Agent": "Mozilla/5.0"})
-        texte = urllib.request.urlopen(req, timeout=25).read().decode("utf-8-sig", errors="replace")
-        paris.extend(extraire_lignes(texte))
-    except Exception as err:
-        print(f"Erreur CSV distant : {err}")
+    for url in URLS_CSV:
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={"User-Agent": "Mozilla/5.0", "Accept": "text/csv,*/*"},
+            )
+            texte = urllib.request.urlopen(req, timeout=25).read().decode("utf-8-sig", errors="replace")
+            paris = extraire_lignes(texte)
+            print(f"{url} -> {len(paris)} paris")
+            if paris:
+                break
+        except Exception as err:
+            print(f"Erreur {url} : {err}")
 
     if os.path.exists("coupes.csv"):
         with open("coupes.csv", "r", encoding="utf-8-sig") as f:
