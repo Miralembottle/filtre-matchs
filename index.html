@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <title>Filtre Matchs</title>
+  <style>
+    body { margin: 0; padding: 14px; font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; }
+    h1 { font-size: 1.2rem; margin: 0 0 4px; }
+    .meta { font-size: 0.8rem; color: #94a3b8; margin-bottom: 12px; }
+    .box { background: #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    label { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; }
+    input[type="range"] { width: 100%; margin-bottom: 10px; }
+    .ligues { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { border: 1px solid #475569; background: #0f172a; color: #cbd5e1; border-radius: 999px; padding: 6px 10px; font-size: 0.8rem; }
+    .chip.actif { background: #10b981; border-color: #10b981; color: #052e16; font-weight: 700; }
+    .card { background: #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 10px; border-left: 4px solid #10b981; }
+    .top { display: flex; justify-content: space-between; font-size: 0.78rem; color: #94a3b8; }
+    .match { font-weight: 700; margin: 4px 0; font-size: 0.98rem; }
+    .stats { display: flex; justify-content: space-between; font-size: 0.9rem; color: #e2e8f0; }
+    .vide { text-align: center; color: #94a3b8; padding: 20px 8px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Filtre Matchs</h1>
+  <div class="meta" id="meta">Chargement...</div>
+
+  <div class="box">
+    <label><span>Probabilité min.</span><strong id="valProba">60 %</strong></label>
+    <input type="range" id="proba" min="35" max="85" step="1" value="60">
+    <label><span>Cote min. (réf.)</span><strong id="valCote">1,50</strong></label>
+    <input type="range" id="cote" min="1.10" max="3.50" step="0.05" value="1.50">
+    <div class="ligues" id="ligues"></div>
+  </div>
+
+  <div id="liste"></div>
+
+  <script>
+    const NOMS = {
+      F1: "Ligue 1", F2: "Ligue 2", E0: "Premier League",
+      I1: "Serie A", D1: "Bundesliga", SP1: "Liga",
+      UCL: "LDC", UEL: "Europa", UECL: "Conférence"
+    };
+    const probaEl = document.getElementById("proba");
+    const coteEl = document.getElementById("cote");
+    const valProba = document.getElementById("valProba");
+    const valCote = document.getElementById("valCote");
+    const liguesEl = document.getElementById("ligues");
+    const listeEl = document.getElementById("liste");
+    const metaEl = document.getElementById("meta");
+
+    probaEl.value = localStorage.getItem("filtre_proba") || "60";
+    coteEl.value = localStorage.getItem("filtre_cote") || "1.50";
+    let actives = new Set(JSON.parse(localStorage.getItem("filtre_ligues") || JSON.stringify(Object.keys(NOMS))));
+    let tous = [];
+
+    function renderChips() {
+      liguesEl.innerHTML = "";
+      Object.entries(NOMS).forEach(([code, nom]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip" + (actives.has(code) ? " actif" : "");
+        b.textContent = nom;
+        b.onclick = () => {
+          actives.has(code) ? actives.delete(code) : actives.add(code);
+          localStorage.setItem("filtre_ligues", JSON.stringify([...actives]));
+          renderChips();
+          renderListe();
+        };
+        liguesEl.appendChild(b);
+      });
+    }
+
+    function renderListe() {
+      const pMin = parseFloat(probaEl.value);
+      const cMin = parseFloat(coteEl.value);
+      localStorage.setItem("filtre_proba", probaEl.value);
+      localStorage.setItem("filtre_cote", coteEl.value);
+      valProba.textContent = `${pMin} %`;
+      valCote.textContent = cMin.toFixed(2).replace(".", ",");
+
+      const ok = tous
+        .filter(x => actives.has(x.ligue) && x.proba >= pMin && x.cote_ref >= cMin)
+        .sort((a, b) => b.proba - a.proba);
+
+      if (!ok.length) {
+        listeEl.innerHTML = '<div class="vide">Aucun pari ne passe ces deux seuils.</div>';
+        return;
+      }
+      listeEl.innerHTML = ok.map(x => `
+        <div class="card">
+          <div class="top"><span>${NOMS[x.ligue] || x.ligue}</span><span>${x.date}</span></div>
+          <div class="match">${x.match}</div>
+          <div class="stats"><span>${x.marche}</span><strong>${x.proba.toFixed(1).replace(".", ",")} % · cote ${x.cote_ref.toFixed(2).replace(".", ",")}</strong></div>
+        </div>
+      `).join("");
+    }
+
+    probaEl.oninput = renderListe;
+    coteEl.oninput = renderListe;
+    renderChips();
+
+    fetch("./matchs.json?t=" + Date.now())
+      .then(r => r.json())
+      .then(d => {
+        tous = d.paris || [];
+        metaEl.textContent = `MAJ : ${d.maj || "-"} · ${tous.length} paris en base`;
+        renderListe();
+      })
+      .catch(() => {
+        metaEl.textContent = "Lancez une fois le workflow GitHub Actions pour créer matchs.json.";
+        renderListe();
+      });
+  </script>
+</body>
+</html>
