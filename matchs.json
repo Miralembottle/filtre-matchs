@@ -1,4 +1,405 @@
 {
-  "maj": "26/12/2026 10:45 UTC",
-  "paris": []
+  "maj": "26/12/2026 10:57 UTC",
+  "paris": [
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 12:30",
+      "match": "Aston Villa - Leeds",
+      "marche": "1 (Domicile)",
+      "proba": 43.5,
+      "cote_ref": 2.16
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 12:30",
+      "match": "Aston Villa - Leeds",
+      "marche": "X (Nul)",
+      "proba": 27.2,
+      "cote_ref": 3.45
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 12:30",
+      "match": "Aston Villa - Leeds",
+      "marche": "2 (Extérieur)",
+      "proba": 29.3,
+      "cote_ref": 3.2
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 12:30",
+      "match": "Aston Villa - Leeds",
+      "marche": "Plus de 2,5 buts",
+      "proba": 51.2,
+      "cote_ref": 1.82
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 12:30",
+      "match": "Aston Villa - Leeds",
+      "marche": "Moins de 2,5 buts",
+      "proba": 48.8,
+      "cote_ref": 1.91
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Everton - Sunderland",
+      "marche": "1 (Domicile)",
+      "proba": 50.8,
+      "cote_ref": 1.85
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Everton - Sunderland",
+      "marche": "X (Nul)",
+      "proba": 27.4,
+      "cote_ref": 3.43
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Everton - Sunderland",
+      "marche": "2 (Extérieur)",
+      "proba": 21.8,
+      "cote_ref": 4.3
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Everton - Sunderland",
+      "marche": "Plus de 2,5 buts",
+      "proba": 44.8,
+      "cote_ref": 2.08
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Everton - Sunderland",
+      "marche": "Moins de 2,5 buts",
+      "proba": 55.2,
+      "cote_ref": 1.69
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Fulham - Brighton",
+      "marche": "1 (Domicile)",
+      "proba": 24.2,
+      "cote_ref": 3.88
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Fulham - Brighton",
+      "marche": "X (Nul)",
+      "proba": 25.9,
+      "cote_ref": 3.62
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Fulham - Brighton",
+      "marche": "2 (Extérieur)",
+      "proba": 49.9,
+      "cote_ref": 1.88
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Fulham - Brighton",
+      "marche": "Plus de 2,5 buts",
+      "proba": 53.1,
+      "cote_ref": 1.76
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Fulham - Brighton",
+      "marche": "Moins de 2,5 buts",
+      "proba": 46.9,
+      "cote_ref": 1.99
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Ipswich - Brentford",
+      "marche": "1 (Domicile)",
+      "proba": 21.0,
+      "cote_ref": 4.47
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Ipswich - Brentford",
+      "marche": "X (Nul)",
+      "proba": 23.0,
+      "cote_ref": 4.08
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Ipswich - Brentford",
+      "marche": "2 (Extérieur)",
+      "proba": 55.9,
+      "cote_ref": 1.68
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Ipswich - Brentford",
+      "marche": "Plus de 2,5 buts",
+      "proba": 59.0,
+      "cote_ref": 1.58
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Ipswich - Brentford",
+      "marche": "Moins de 2,5 buts",
+      "proba": 41.0,
+      "cote_ref": 2.27
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Tottenham - Bournemouth",
+      "marche": "1 (Domicile)",
+      "proba": 42.2,
+      "cote_ref": 2.22
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Tottenham - Bournemouth",
+      "marche": "X (Nul)",
+      "proba": 26.8,
+      "cote_ref": 3.5
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Tottenham - Bournemouth",
+      "marche": "2 (Extérieur)",
+      "proba": 31.0,
+      "cote_ref": 3.02
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Tottenham - Bournemouth",
+      "marche": "Plus de 2,5 buts",
+      "proba": 54.6,
+      "cote_ref": 1.71
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 15:00",
+      "match": "Tottenham - Bournemouth",
+      "marche": "Moins de 2,5 buts",
+      "proba": 45.4,
+      "cote_ref": 2.06
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 17:30",
+      "match": "Hull - Liverpool",
+      "marche": "1 (Domicile)",
+      "proba": 17.2,
+      "cote_ref": 5.44
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 17:30",
+      "match": "Hull - Liverpool",
+      "marche": "X (Nul)",
+      "proba": 21.2,
+      "cote_ref": 4.42
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 17:30",
+      "match": "Hull - Liverpool",
+      "marche": "2 (Extérieur)",
+      "proba": 61.6,
+      "cote_ref": 1.52
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 17:30",
+      "match": "Hull - Liverpool",
+      "marche": "Plus de 2,5 buts",
+      "proba": 60.4,
+      "cote_ref": 1.55
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 17:30",
+      "match": "Hull - Liverpool",
+      "marche": "Moins de 2,5 buts",
+      "proba": 39.6,
+      "cote_ref": 2.36
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 20:00",
+      "match": "Newcastle - Man City",
+      "marche": "1 (Domicile)",
+      "proba": 25.2,
+      "cote_ref": 3.72
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 20:00",
+      "match": "Newcastle - Man City",
+      "marche": "X (Nul)",
+      "proba": 23.8,
+      "cote_ref": 3.94
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 20:00",
+      "match": "Newcastle - Man City",
+      "marche": "2 (Extérieur)",
+      "proba": 51.0,
+      "cote_ref": 1.84
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 20:00",
+      "match": "Newcastle - Man City",
+      "marche": "Plus de 2,5 buts",
+      "proba": 62.2,
+      "cote_ref": 1.51
+    },
+    {
+      "ligue": "E0",
+      "date": "26/12/2026 20:00",
+      "match": "Newcastle - Man City",
+      "marche": "Moins de 2,5 buts",
+      "proba": 37.8,
+      "cote_ref": 2.48
+    },
+    {
+      "ligue": "E0",
+      "date": "27/12/2026 14:00",
+      "match": "Coventry - Chelsea",
+      "marche": "1 (Domicile)",
+      "proba": 20.3,
+      "cote_ref": 4.62
+    },
+    {
+      "ligue": "E0",
+      "date": "27/12/2026 14:00",
+      "match": "Coventry - Chelsea",
+      "marche": "X (Nul)",
+      "proba": 22.0,
+      "cote_ref": 4.27
+    },
+    {
+      "ligue": "E0",
+      "date": "27/12/2026 14:00",
+      "match": "Coventry - Chelsea",
+      "marche": "2 (Extérieur)",
+      "proba": 57.7,
+      "cote_ref": 1.63
+    },
+    {
+      "ligue": "E0",
+      "date": "27/12/2026 14:00",
+      "match": "Coventry - Chelsea",
+      "marche": "Plus de 2,5 buts",
+      "proba": 62.3,
+      "cote_ref": 1.5
+    },
+    {
+      "ligue": "E0",
+      "date": "27/12/2026 14:00",
+      "match": "Coventry - Chelsea",
+      "marche": "Moins de 2,5 buts",
+      "proba": 37.7,
+      "cote_ref": 2.48
+    },
+    {
+      "ligue": "E0",
+      "date": "27/12/2026 16:30",
+      "match": "Man United - Nott'm Forest",
+      "marche": "1 (Domicile)",
+      "proba": 46.8,
+      "cote_ref": 2.0
+    },
+    {
+      "ligue": "E0",
+      "date": "27/12/2026 16:30",
+      "match": "Man United - Nott'm Forest",
+      "marche": "X (Nul)",
+      "proba": 25.5,
+      "cote_ref": 3.68
+    },
+    {
+      "ligue": "E0",
+      "date": "27/12/2026 16:30",
+      "match": "Man United - Nott'm Forest",
+      "marche": "2 (Extérieur)",
+      "proba": 27.7,
+      "cote_ref": 3.38
+    },
+    {
+      "ligue": "E0",
+      "date": "27/12/2026 16:30",
+      "match": "Man United - Nott'm Forest",
+      "marche": "Plus de 2,5 buts",
+      "proba": 58.1,
+      "cote_ref": 1.61
+    },
+    {
+      "ligue": "E0",
+      "date": "27/12/2026 16:30",
+      "match": "Man United - Nott'm Forest",
+      "marche": "Moins de 2,5 buts",
+      "proba": 41.9,
+      "cote_ref": 2.23
+    },
+    {
+      "ligue": "E0",
+      "date": "27/12/2026 19:00",
+      "match": "Crystal Palace - Arsenal",
+      "marche": "1 (Domicile)",
+      "proba": 14.0,
+      "cote_ref": 6.69
+    },
+    {
+      "ligue": "E0",
+      "date": "27/12/2026 19:00",
+      "match": "Crystal Palace - Arsenal",
+      "marche": "X (Nul)",
+      "proba": 19.7,
+      "cote_ref": 4.76
+    },
+    {
+      "ligue": "E0",
+      "date": "27/12/2026 19:00",
+      "match": "Crystal Palace - Arsenal",
+      "marche": "2 (Extérieur)",
+      "proba": 66.4,
+      "cote_ref": 1.41
+    },
+    {
+      "ligue": "E0",
+      "date": "27/12/2026 19:00",
+      "match": "Crystal Palace - Arsenal",
+      "marche": "Plus de 2,5 buts",
+      "proba": 60.2,
+      "cote_ref": 1.55
+    },
+    {
+      "ligue": "E0",
+      "date": "27/12/2026 19:00",
+      "match": "Crystal Palace - Arsenal",
+      "marche": "Moins de 2,5 buts",
+      "proba": 39.8,
+      "cote_ref": 2.34
+    }
+  ]
 }
