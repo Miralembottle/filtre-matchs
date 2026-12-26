@@ -21,4 +21,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@github.com"
           git add matchs.json
-          git diff --cached --quiet || (git 
+          if ! git diff --cached --quiet; then
+            git commit -m "Mise a jour matchs.json"
+            git push
+          fi
