@@ -10,15 +10,17 @@
     h1 { font-size: 1.2rem; margin: 0 0 4px; }
     .meta { font-size: 0.8rem; color: #94a3b8; margin-bottom: 12px; }
     .box { background: #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    .titre-filtre { font-size: 0.78rem; color: #94a3b8; margin: 10px 0 6px; }
     label { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 4px; }
     input[type="range"] { width: 100%; margin-bottom: 10px; }
     .ligues { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip { border: 1px solid #475569; background: #0f172a; color: #cbd5e1; border-radius: 999px; padding: 6px 10px; font-size: 0.8rem; }
     .chip.actif { background: #10b981; border-color: #10b981; color: #052e16; font-weight: 700; }
+    .chip.cat.actif { background: #38bdf8; border-color: #38bdf8; color: #082f49; }
     .card { background: #1e293b; border-radius: 12px; padding: 12px; margin-bottom: 10px; border-left: 4px solid #10b981; }
     .top { display: flex; justify-content: space-between; font-size: 0.78rem; color: #94a3b8; }
     .match { font-weight: 700; margin: 4px 0; font-size: 0.98rem; }
-    .stats { display: flex; justify-content: space-between; font-size: 0.9rem; color: #e2e8f0; }
+    .stats { display: flex; justify-content: space-between; gap: 8px; font-size: 0.9rem; color: #e2e8f0; }
     .vide { text-align: center; color: #94a3b8; padding: 20px 8px; font-size: 0.9rem; }
   </style>
 </head>
@@ -31,7 +33,10 @@
     <input type="range" id="proba" min="35" max="85" step="1" value="60">
     <label><span>Cote min. (réf.)</span><strong id="valCote">1,50</strong></label>
     <input type="range" id="cote" min="1.10" max="3.50" step="0.05" value="1.50">
+    <div class="titre-filtre">Compétitions</div>
     <div class="ligues" id="ligues"></div>
+    <div class="titre-filtre">Type de pari</div>
+    <div class="ligues" id="cats"></div>
   </div>
 
   <div id="liste"></div>
@@ -42,18 +47,39 @@
       I1: "Serie A", D1: "Bundesliga", SP1: "Liga",
       UCL: "LDC", UEL: "Europa", UECL: "Conférence"
     };
+    const CATS = {
+      tous: "Tous",
+      res: "1X2 / DC / DNB",
+      buts: "Buts",
+      btts: "BTTS / Défense",
+      hcp: "Handicaps",
+      combo: "Combinés",
+      scores: "Scores"
+    };
+
     const probaEl = document.getElementById("proba");
     const coteEl = document.getElementById("cote");
     const valProba = document.getElementById("valProba");
     const valCote = document.getElementById("valCote");
     const liguesEl = document.getElementById("ligues");
+    const catsEl = document.getElementById("cats");
     const listeEl = document.getElementById("liste");
     const metaEl = document.getElementById("meta");
 
     probaEl.value = localStorage.getItem("filtre_proba") || "60";
     coteEl.value = localStorage.getItem("filtre_cote") || "1.50";
     let actives = new Set(JSON.parse(localStorage.getItem("filtre_ligues") || JSON.stringify(Object.keys(NOMS))));
+    let catActive = localStorage.getItem("filtre_cat") || "tous";
     let tous = [];
+
+    function categorieDe(m) {
+      if (m.includes(" et ")) return "combo";
+      if (m.startsWith("Score exact") || m.startsWith("Multi-score")) return "scores";
+      if (m.startsWith("Handicap euro")) return "hcp";
+      if (m.startsWith("BTTS") || m.startsWith("Clean sheet") || m.startsWith("Victoire sans encaisser")) return "btts";
+      if (m.startsWith("1 (") || m.startsWith("X (") || m.startsWith("2 (") || m.startsWith("Double chance") || m.startsWith("Remboursé si nul")) return "res";
+      return "buts";
+    }
 
     function renderChips() {
       liguesEl.innerHTML = "";
@@ -72,6 +98,23 @@
       });
     }
 
+    function renderCats() {
+      catsEl.innerHTML = "";
+      Object.entries(CATS).forEach(([code, nom]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip cat" + (catActive === code ? " actif" : "");
+        b.textContent = nom;
+        b.onclick = () => {
+          catActive = code;
+          localStorage.setItem("filtre_cat", code);
+          renderCats();
+          renderListe();
+        };
+        catsEl.appendChild(b);
+      });
+    }
+
     function renderListe() {
       const pMin = parseFloat(probaEl.value);
       const cMin = parseFloat(coteEl.value);
@@ -81,11 +124,16 @@
       valCote.textContent = cMin.toFixed(2).replace(".", ",");
 
       const ok = tous
-        .filter(x => actives.has(x.ligue) && x.proba >= pMin && x.cote_ref >= cMin)
+        .filter(x =>
+          actives.has(x.ligue) &&
+          (catActive === "tous" || categorieDe(x.marche) === catActive) &&
+          x.proba >= pMin &&
+          x.cote_ref >= cMin
+        )
         .sort((a, b) => b.proba - a.proba);
 
       if (!ok.length) {
-        listeEl.innerHTML = '<div class="vide">Aucun pari ne passe ces deux seuils.</div>';
+        listeEl.innerHTML = '<div class="vide">Aucun pari ne passe ces filtres.</div>';
         return;
       }
       listeEl.innerHTML = ok.map(x => `
@@ -100,6 +148,7 @@
     probaEl.oninput = renderListe;
     coteEl.oninput = renderListe;
     renderChips();
+    renderCats();
 
     fetch("./matchs.json?t=" + Date.now())
       .then(r => r.json())
