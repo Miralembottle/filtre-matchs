@@ -1,4 +1,4 @@
-    name: Mise a jour des matchs
+name: Mise a jour des matchs
 
 on:
   schedule:
@@ -25,4 +25,3 @@ jobs:
             git commit -m "Mise a jour matchs.json"
             git push
           fi
-  
