@@ -35,7 +35,7 @@
   <div class="box">
     <label><span>Probabilité min.</span><strong id="valProba">60 %</strong></label>
     <input type="range" id="proba" min="35" max="85" step="1" value="60">
-    <label><span>Cote min. (réf.)</span><strong id="valCote">1,50</strong></label>
+    <label><span>Cote min. (est. Betclic)</span><strong id="valCote">1,50</strong></label>
     <input type="range" id="cote" min="1.10" max="3.50" step="0.05" value="1.50">
 
     <div class="titre-row">
@@ -68,6 +68,16 @@
       combo: "Combinés",
       scores: "Scores"
     };
+    const MARCHES_CSV = new Set([
+      "1 (Domicile)",
+      "X (Nul)",
+      "2 (Extérieur)",
+      "Plus de 2,5 buts",
+      "Moins de 2,5 buts"
+    ]);
+    const FACTEUR_CSV_BETCLIC = 0.96;
+    const FACTEUR_POISSON_BETCLIC = 0.88;
+    const DELAI_APRES_DEBUT_MS = 2 * 60 * 60 * 1000;
 
     const probaEl = document.getElementById("proba");
     const coteEl = document.getElementById("cote");
@@ -87,6 +97,48 @@
     let equipeActive = "TOUTES";
     let catActive = localStorage.getItem("filtre_cat") || "tous";
     let tous = [];
+
+    function coteBetclicEstimee(x) {
+      const facteur = MARCHES_CSV.has(x.marche) ? FACTEUR_CSV_BETCLIC : FACTEUR_POISSON_BETCLIC;
+      return Math.max(1.01, Math.round(x.cote_ref * facteur * 100) / 100);
+    }
+
+    function timestampMatchParis(dateStr) {
+      const m = (dateStr || "").match(/^(\d{2})\/(\d{2})\/(\d{2,4})(?:\s+(\d{2}):(\d{2}))?/);
+      if (!m) return null;
+      const annee = Number(m[3].length === 2 ? `20${m[3]}` : m[3]);
+      const mois = Number(m[2]) - 1;
+      const jour = Number(m[1]);
+      const hh = Number(m[4] || "23");
+      const mm = Number(m[5] || "59");
+      return Date.UTC(annee, mois, jour, hh, mm);
+    }
+
+    function maintenantParisMs() {
+      const parts = Object.fromEntries(
+        new Intl.DateTimeFormat("fr-FR", {
+          timeZone: "Europe/Paris",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).formatToParts(new Date()).map(p => [p.type, p.value])
+      );
+      return Date.UTC(
+        Number(parts.year),
+        Number(parts.month) - 1,
+        Number(parts.day),
+        Number(parts.hour) % 24,
+        Number(parts.minute)
+      );
+    }
+
+    function estVisible(dateStr, nowParisMs) {
+      const debutMs = timestampMatchParis(dateStr);
+      return debutMs === null || nowParisMs < (debutMs + DELAI_APRES_DEBUT_MS);
+    }
 
     function categorieDe(m) {
       if (m.includes(" et ")) return "combo";
@@ -126,9 +178,10 @@
     }
 
     function renderEquipes() {
+      const nowMs = maintenantParisMs();
       const setEq = new Set();
       tous.forEach(x => {
-        if (actives.has(x.ligue)) {
+        if (actives.has(x.ligue) && estVisible(x.date, nowMs)) {
           equipesDuMatch(x.match).forEach(eq => setEq.add(eq));
         }
       });
@@ -163,6 +216,7 @@
     function renderListe() {
       const pMin = parseFloat(probaEl.value);
       const cMin = parseFloat(coteEl.value);
+      const nowMs = maintenantParisMs();
       localStorage.setItem("filtre_proba", probaEl.value);
       localStorage.setItem("filtre_cote", coteEl.value);
       valProba.textContent = `${pMin} %`;
@@ -170,23 +224,24 @@
 
       const ok = tous
         .filter(x =>
+          estVisible(x.date, nowMs) &&
           actives.has(x.ligue) &&
           (equipeActive === "TOUTES" || equipesDuMatch(x.match).includes(equipeActive)) &&
           (catActive === "tous" || categorieDe(x.marche) === catActive) &&
           x.proba >= pMin &&
-          x.cote_ref >= cMin
+          x.cote_est >= cMin
         )
         .sort((a, b) => b.proba - a.proba);
 
       if (!ok.length) {
-        listeEl.innerHTML = '<div class="vide">Aucun pari ne passe ces filtres.</div>';
+        listeEl.innerHTML = '<div class="vide">Aucun pari actif ne passe ces filtres.</div>';
         return;
       }
       listeEl.innerHTML = ok.map(x => `
         <div class="card">
           <div class="top"><span>${NOMS[x.ligue] || x.ligue}</span><span>${x.date}</span></div>
           <div class="match">${x.match}</div>
-          <div class="stats"><span>${x.marche}</span><strong>${x.proba.toFixed(1).replace(".", ",")} % · cote ${x.cote_ref.toFixed(2).replace(".", ",")}</strong></div>
+          <div class="stats"><span>${x.marche}</span><strong>${x.proba.toFixed(1).replace(".", ",")} % · cote ~${x.cote_est.toFixed(2).replace(".", ",")}</strong></div>
         </div>
       `).join("");
     }
@@ -217,8 +272,11 @@
     fetch("./matchs.json?t=" + Date.now())
       .then(r => r.json())
       .then(d => {
-        tous = d.paris || [];
-        metaEl.textContent = `MAJ : ${d.maj || "-"} · ${tous.length} paris en base`;
+        const nowMs = maintenantParisMs();
+        tous = (d.paris || [])
+          .filter(x => estVisible(x.date, nowMs))
+          .map(x => ({ ...x, cote_est: coteBetclicEstimee(x) }));
+        metaEl.textContent = `MAJ : ${d.maj || "-"} · ${tous.length} paris actifs`;
         renderEquipes();
         renderListe();
       })
