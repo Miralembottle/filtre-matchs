@@ -1,8 +1,8 @@
-name: Mise a jour des matchs
+    name: Mise a jour des matchs
 
 on:
   schedule:
-    - cron: "0 7 * * *"
+    - cron: "15 7,12,17 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,3 +25,4 @@ jobs:
             git commit -m "Mise a jour matchs.json"
             git push
           fi
+  
